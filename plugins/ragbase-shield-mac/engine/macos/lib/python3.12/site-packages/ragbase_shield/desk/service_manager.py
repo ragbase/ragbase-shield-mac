@@ -378,7 +378,8 @@ def _win_image_path(pid: int) -> str:
 
 
 def _pid_is_shield(pid: int, what: str) -> bool:
-    """True when ``pid`` runs ``ragbase_shield <what>`` (guards a recycled PID before a kill)."""
+    """True when ``pid`` runs ``ragbase_shield <what>`` (guards a recycled PID before a kill). ``-ww``: the whole
+    command line, never cut at the width of a terminal or of COLUMNS (a long Python path hid the module name)."""
     if is_windows():
         # A program of this runtime folder (python.exe for the Desk, "RAGbase Shield.exe" for the supervisor):
         # never "any python process", which a recycled PID could name (review finding 17).
@@ -390,7 +391,7 @@ def _pid_is_shield(pid: int, what: str) -> bool:
         except OSError:
             return False
     try:
-        out = subprocess.run(["/bin/ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True,
+        out = subprocess.run(["/bin/ps", "-ww", "-o", "command=", "-p", str(pid)], capture_output=True, text=True,
                              timeout=10)
     except (OSError, subprocess.SubprocessError):
         return False

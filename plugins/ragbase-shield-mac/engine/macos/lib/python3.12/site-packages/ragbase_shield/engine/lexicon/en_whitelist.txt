@@ -305,6 +305,19 @@ account management
 project management
 product management
 supply chain
+# v0.4.5 (legal): privilege markings and standard clause headings of English and US legal documents
+without prejudice
+without prejudice save as to costs
+subject to contract
+attorney work product
+work product
+attorney-client privilege
+legal professional privilege
+governing law
+entire agreement
+force majeure
+limitation of liability
+dispute resolution
 # [vendors]
 # --- universal entities never masked (public tools and vendors) ---
 google docs

@@ -569,3 +569,23 @@ dean
 chancellor
 nurse
 doctor
+# 0.4.5 round 3 (lane pii): courtesy and office titles of letters and forms (UK civic titles, Indian
+# honorifics, peerage forms) that take a name after them
+mayoress
+mstr
+cllr
+councillor
+magistrate
+notary
+premier
+minister
+prefect
+viscount
+viscountess
+baroness
+countess
+duchess
+marchioness
+sheikh
+shri
+smt

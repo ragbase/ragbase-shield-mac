@@ -100,7 +100,7 @@ class _Index:
     """What the store holds, folded, for the collision rules (rebuilt when the store or the cache changes)."""
 
     __slots__ = ("key", "real_norms", "real_tokens", "real_groups", "by_len", "fakes", "fake_norms", "surnames",
-                 "real_initials", "real_nicks", "edit_keys", "real_sounds")
+                 "real_initials", "real_nicks", "edit_keys", "real_sounds", "fake_words", "fake_forms")
 
     def __init__(self, key: object):
         self.key = key
@@ -115,6 +115,9 @@ class _Index:
         self.real_nicks: set[str] = set()      # nicknames and short forms of the real given names (v0.3.1)
         self.edit_keys: dict[str, list[str]] = {}  # _del_keys -> real tokens of 5+ letters (v0.4 S0, class D)
         self.real_sounds: set[str] = set()     # _sound keys of every real token of 4+ letters (v0.4 S0, class D)
+        # 0.4.5: folded words of the fake persons, and their nicknames and short forms, -> codes of those fakes
+        self.fake_words: dict[str, set[str]] = {}
+        self.fake_forms: dict[str, set[str]] = {}
 
 
 class _Draw:
@@ -824,6 +827,10 @@ class Synthesizer:
             idx.fake_norms.setdefault(normalize(fake), e.code)
             if e.kind == "PERSON":
                 people.append((e, fake))
+                for w in self._fake_given(fake):
+                    idx.fake_words.setdefault(w, set()).add(e.code)
+                    for g in _given_forms(w):
+                        idx.fake_forms.setdefault(g, set()).add(e.code)
         for code, fake in self.cache.items():  # cache rows of entities a store does not list
             if code not in idx.fakes:
                 idx.fakes[code] = fake
@@ -897,6 +904,15 @@ class Synthesizer:
             # a one-letter word of the dossier (the masker would read a real "E." as the fake)
             if changed & idx.real_nicks:
                 return "a fake name word is a nickname of a real given name"
+            if ent.kind == "PERSON":
+                # 0.4.5 (random test of test_v02_synthetic): two fake persons of one dossier never share a name word
+                # through a short form ("Flore" and "Florence", "Reggie" and "Reginald"): the restore reads a short
+                # form as the longer name, so "Flore" alone could come back as the other person
+                for w in self._fake_given(fake) & changed:
+                    if idx.fake_forms.get(w, set()) - {ent.code}:
+                        return "a fake name word is a short form of another fake name"
+                    if any(idx.fake_words.get(g, set()) - {ent.code} for g in _given_forms(w)):
+                        return "another fake name word is a short form of a fake name word"
             initials = self._fake_initials(ent.value, fake)
             if initials is None:
                 return "a fake initial where the real name has a word"
@@ -935,6 +951,15 @@ class Synthesizer:
         if near is not None:
             return f"a word of the fake {near}"
         return None
+
+    @staticmethod
+    def _fake_given(fake: str) -> set[str]:
+        """The folded given names (3+ letters) of a fake person (0.4.5)."""
+        try:
+            firsts = nm.split_person(fake)[0]
+        except Exception:  # noqa: BLE001 - never fail a draw on a name helper
+            return set()
+        return {fold_word(r) for f in firsts for r, _s, _e in _runs(f) if len(r) >= 3}
 
     @staticmethod
     def _near_real_word(words: Iterable[str], idx: _Index) -> Optional[str]:

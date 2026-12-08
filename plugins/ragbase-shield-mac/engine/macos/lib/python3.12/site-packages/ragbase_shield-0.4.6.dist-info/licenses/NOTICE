@@ -44,6 +44,16 @@ ragbase-shield ner download. Nothing below is in the package.
   fastino/gliner2-privacy-filter-PII-multi (model weights)    Apache-2.0
   urchade/gliner_multi_pii-v1 (model weights)                 Apache-2.0
   microsoft/mdeberta-v3-base tokenizer files (urchade model)  MIT
+  knowledgator/gliner-pii-base-v1.0 (model weights, base of
+    the fine-tune below; --model knowledgator_base)           Apache-2.0
+  gliner-pii-base-ft2 (model weights, fine-tuned by RAGbase
+    from knowledgator/gliner-pii-base-v1.0, downloaded from
+    https://github.com/ragbase/ragbase-shield-models)         Apache-2.0
+    Training rows: OpenPII 1M by Ai4Privacy / Ai Suisse SA,
+    https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1m,
+    licensed under the Creative Commons Attribution 4.0
+    International licence (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/).
   gliner2, gliner, transformers, huggingface_hub, tokenizers,
     safetensors, sentencepiece                                Apache-2.0
   torch (CPU build)                                           BSD-3-Clause

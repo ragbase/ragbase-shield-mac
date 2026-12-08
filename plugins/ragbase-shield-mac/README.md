@@ -94,7 +94,7 @@ Your client folders and the documents in "Shield - sorties" stay where they are.
 
 ## Technical details
 
-- **Engine source:** [github.com/ragbase/ragbase-shield](https://github.com/ragbase/ragbase-shield), branch `plugin-claude-tab`, commit `e559045cf304794fa1bb4e68c92a6b9b5bfc70ed`. The plugin runs the module `ragbase_shield.claude_tab` (RAGbase Shield 0.4.4): seven MCP tools in French, detection rules only (no model).
+- **Engine source:** [github.com/ragbase/ragbase-shield](https://github.com/ragbase/ragbase-shield), branch `plugin-claude-tab`, commit `e559045cf304794fa1bb4e68c92a6b9b5bfc70ed`. The plugin runs the module `ragbase_shield.claude_tab` (RAGbase Shield 0.4.6): seven MCP tools in French, detection rules only (no model).
 - **Start:** `.mcp.json` runs `/bin/sh ${CLAUDE_PLUGIN_ROOT}/engine/shield` (no execute bit needed). The script starts the bundled Python with an empty environment (`env -i`) and `-I -B`.
 - **Runtime:** Python 3.12.15, universal (Intel and Apple silicon), from python-build-standalone release 20261021 (PSF-2.0), in `engine/macos/`. The standard library is compiled (sourceless `.pyc` files) in `engine/macos/lib/python3.12/`. The interpreter file is `engine/macos/bin/RAGbase Shield` (Python under the product's name: macOS shows this name when it asks for access to a folder).
 - **No network:** nothing is downloaded at install or at run time, and the engine opens no network connection. The Mac build is tested with every network access denied by the system.
@@ -143,5 +143,5 @@ Bundled Python packages (39):
 | starlette | 1.10.0 | BSD-3-Clause |
 | truststore | 0.10.5 | MIT |
 | typing_extensions | 4.16.0 | PSF-2.0 |
-| typing-inspection | 0.4.4 | MIT |
+| typing-inspection | 0.4.6 | MIT |
 | uvicorn | 0.54.0 | BSD-3-Clause |

@@ -3477,3 +3477,6 @@ mtd
 yoy
 qoq
 mom
+# v0.4.5: payment identifiers named by their standard (ISO 13616 IBAN, ISO 9362 BIC): never a first name
+iban
+bic
